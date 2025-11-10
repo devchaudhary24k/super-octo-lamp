@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5eb6462f-5a75-40f3-8ace-e9be27d61b78" name="Changes" comment="webstorm data XD1">
+    <list default="true" id="5eb6462f-5a75-40f3-8ace-e9be27d61b78" name="Changes" comment="logo size changes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/logo.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/logo.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/page-transition.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/page-transition.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +83,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1762785921809</updated>
-      <workItem from="1762785924274" duration="9404000" />
+      <workItem from="1762785924274" duration="10329000" />
     </task>
     <task id="LOCAL-00001" summary="website page transition animation">
       <option name="closed" value="true" />
@@ -108,7 +109,15 @@
       <option name="project" value="LOCAL" />
       <updated>1762797696181</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="logo size changes">
+      <option name="closed" value="true" />
+      <created>1762797980749</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1762797980749</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -118,6 +127,7 @@
     <MESSAGE value="website page transition animation" />
     <MESSAGE value="webstorm data XD" />
     <MESSAGE value="webstorm data XD1" />
-    <option name="LAST_COMMIT_MESSAGE" value="webstorm data XD1" />
+    <MESSAGE value="logo size changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="logo size changes" />
   </component>
 </project>

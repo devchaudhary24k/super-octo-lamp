@@ -125,14 +125,13 @@ nav {
 }
 
 .logo-container {
-    width: 12rem;
-    height: 12rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2.5px;
+  width: 12rem;
+  height: 12rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5px;
 }
-
 
 @media (max-width: 1000px) {
   h1 {
