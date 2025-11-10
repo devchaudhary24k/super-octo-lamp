@@ -125,12 +125,12 @@ nav {
 }
 
 .logo-container {
-    width: 320px;
-    height: 320px;
+    width: 12rem;
+    height: 12rem;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 2.5px;
 }
 
 
