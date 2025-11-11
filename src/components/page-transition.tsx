@@ -46,15 +46,12 @@ const PageTransition = ({ children }: PropsWithChildren) => {
 
         paths.forEach((p) => {
           const length = p.getTotalLength();
-          const strokeColor = p.getAttribute("fill") || "#000";
 
           gsap.set(p, {
-            stroke: strokeColor,
-            strokeWidth: 1,
+            stroke: p.getAttribute("stroke"),
             fill: "transparent",
             strokeDasharray: length,
             strokeDashoffset: length,
-            vectorEffect: "non-scaling-stroke",
           });
         });
       }
