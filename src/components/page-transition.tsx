@@ -20,74 +20,77 @@ const PageTransition = ({ children }: PropsWithChildren) => {
 
   const isTransitioning = useRef(false);
 
-  useGSAP(() => {
-    const createBlocks = () => {
-      if (!overlayRef.current) return;
-      // No more 'never' type error
-      overlayRef.current.innerHTML = "";
-      blocksRef.current = [];
-
-      for (let i = 0; i < 20; i++) {
-        const block = document.createElement("div");
-        block.className = "block";
+  useGSAP(
+    () => {
+      const createBlocks = () => {
+        if (!overlayRef.current) return;
         // No more 'never' type error
-        overlayRef.current.appendChild(block);
-        blocksRef.current.push(block);
-      }
-    };
+        overlayRef.current.innerHTML = "";
+        blocksRef.current = [];
 
-    createBlocks();
+        for (let i = 0; i < 20; i++) {
+          const block = document.createElement("div");
+          block.className = "block";
+          // No more 'never' type error
+          overlayRef.current.appendChild(block);
+          blocksRef.current.push(block);
+        }
+      };
 
-    gsap.set(blocksRef.current, { scaleX: 0, transformOrigin: "left" });
+      createBlocks();
 
-    if (logoRef.current) {
-      const paths = logoRef.current.querySelectorAll("path");
+      gsap.set(blocksRef.current, { scaleX: 0, transformOrigin: "left" });
 
-      paths.forEach((p) => {
-        const length = p.getTotalLength();
-        const strokeColor = p.getAttribute("fill") || "#000";
+      if (logoRef.current) {
+        const paths = logoRef.current.querySelectorAll("path");
 
-        gsap.set(p, {
-          stroke: strokeColor,
-          strokeWidth: 1,
-          fill: "transparent",
-          strokeDasharray: length,
-          strokeDashoffset: length,
-          vectorEffect: "non-scaling-stroke",
+        paths.forEach((p) => {
+          const length = p.getTotalLength();
+          const strokeColor = p.getAttribute("fill") || "#000";
+
+          gsap.set(p, {
+            stroke: strokeColor,
+            strokeWidth: 1,
+            fill: "transparent",
+            strokeDasharray: length,
+            strokeDashoffset: length,
+            vectorEffect: "non-scaling-stroke",
+          });
         });
-      });
-    }
-
-    revealPage();
-
-    const handleRouteChange = (url: string) => {
-      if (isTransitioning.current) return;
-      isTransitioning.current = true;
-      coverPage(url);
-    };
-
-    const links = document.querySelectorAll('a[href^="/"]');
-
-    const handleClick = (e: MouseEvent) => {
-      e.preventDefault();
-      const target = e.currentTarget as HTMLAnchorElement;
-      const href = target.href;
-      const url = new URL(href).pathname;
-      if (url !== pathname) {
-        handleRouteChange(url);
       }
-    };
 
-    links.forEach((link) => {
-      link.addEventListener("click", handleClick as EventListener);
-    });
+      revealPage();
 
-    return () => {
+      const handleRouteChange = (url: string) => {
+        if (isTransitioning.current) return;
+        isTransitioning.current = true;
+        coverPage(url);
+      };
+
+      const links = document.querySelectorAll('a[href^="/"]');
+
+      const handleClick = (e: MouseEvent) => {
+        e.preventDefault();
+        const target = e.currentTarget as HTMLAnchorElement;
+        const href = target.href;
+        const url = new URL(href).pathname;
+        if (url !== pathname) {
+          handleRouteChange(url);
+        }
+      };
+
       links.forEach((link) => {
-        link.removeEventListener("click", handleClick as EventListener);
+        link.addEventListener("click", handleClick as EventListener);
       });
-    };
-  }, {dependencies:[router, pathname]});
+
+      return () => {
+        links.forEach((link) => {
+          link.removeEventListener("click", handleClick as EventListener);
+        });
+      };
+    },
+    { dependencies: [router, pathname] },
+  );
 
   const coverPage = (url: string) => {
     const paths = logoRef.current?.querySelectorAll("path");
