@@ -48,7 +48,7 @@ const PageTransition = ({ children }: PropsWithChildren) => {
           const length = p.getTotalLength();
 
           gsap.set(p, {
-            stroke: p.getAttribute("stroke"),
+            stroke: p.getAttribute("stroke") ?? undefined,
             fill: "transparent",
             strokeDasharray: length,
             strokeDashoffset: length,
